@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Quick Clear History",
+  "version": "1.0",
+  "description": "Quickly clear browsing history and site data with custom options",
+  "permissions": [
+    "browsingData",
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
