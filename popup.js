@@ -3,19 +3,18 @@ const selectAllBtn = document.getElementById("selectAllBtn");
 const timeRangeSelect = document.getElementById("timeRange");
 const statusDiv = document.getElementById("status");
 const themeToggle = document.getElementById("themeToggle");
-const viewToggle = document.getElementById("viewToggle");
-const optionsContainer = document.getElementById("optionsContainer");
-const buttonsContainer = document.getElementById("buttonsContainer");
 const progressBar = document.getElementById("progressBar");
 
-const checkboxes = {
-  history: document.getElementById("history"),
-  cookies: document.getElementById("cookies"),
-  cache: document.getElementById("cache"),
-  downloads: document.getElementById("downloads"),
-  formData: document.getElementById("formData"),
-  passwords: document.getElementById("passwords"),
-  localStorage: document.getElementById("localStorage"),
+const dataItems = document.querySelectorAll('.data-item');
+
+const checkboxMapping = {
+  history: 'history',
+  cookies: 'cookies',
+  cache: 'cache',
+  downloads: 'downloads',
+  formData: 'formData',
+  passwords: 'passwords',
+  localStorage: 'localStorage'
 };
 
 function getTimeSince(range) {
@@ -66,42 +65,39 @@ function animateProgress() {
   return interval;
 }
 
+function getSelectedItems() {
+  const selected = [];
+  dataItems.forEach(item => {
+    if (item.classList.contains('selected')) {
+      selected.push({
+        type: item.dataset.type,
+        label: item.querySelector('.data-label').textContent
+      });
+    }
+  });
+  return selected;
+}
+
 function clearData() {
   const timeRange = timeRangeSelect.value;
   const since = getTimeSince(timeRange);
 
+  const selectedItems = getSelectedItems();
   const dataToRemove = {};
-  const selectedItems = [];
 
-  if (checkboxes.history.checked) {
-    dataToRemove.history = true;
-    selectedItems.push("History");
-  }
-  if (checkboxes.cookies.checked) {
-    dataToRemove.cookies = true;
-    selectedItems.push("Cookies");
-  }
-  if (checkboxes.cache.checked) {
-    dataToRemove.cache = true;
-    dataToRemove.cacheStorage = true;
-    selectedItems.push("Cache");
-  }
-  if (checkboxes.downloads.checked) {
-    dataToRemove.downloads = true;
-    selectedItems.push("Downloads");
-  }
-  if (checkboxes.formData.checked) {
-    dataToRemove.formData = true;
-    selectedItems.push("Form Data");
-  }
-  if (checkboxes.passwords.checked) {
-    dataToRemove.passwords = true;
-    selectedItems.push("Passwords");
-  }
-  if (checkboxes.localStorage.checked) {
-    dataToRemove.localStorage = true;
-    selectedItems.push("Local Storage");
-  }
+  selectedItems.forEach(item => {
+    const type = item.type;
+    if (type === 'history') dataToRemove.history = true;
+    else if (type === 'cookies') dataToRemove.cookies = true;
+    else if (type === 'cache') {
+      dataToRemove.cache = true;
+      dataToRemove.cacheStorage = true;
+    }
+    else if (type === 'downloads') dataToRemove.downloads = true;
+    else if (type === 'formData') dataToRemove.formData = true;
+    else if (type === 'passwords') dataToRemove.passwords = true;
+    else if (type === 'localStorage') dataToRemove.localStorage = true;
+  });
 
   if (Object.keys(dataToRemove).length === 0) {
     showStatus("⚠️ Please select at least one option", "error");
@@ -109,6 +105,7 @@ function clearData() {
   }
 
   const selectedCount = selectedItems.length;
+  const selectedLabels = selectedItems.map(item => item.label);
 
   clearBtn.disabled = true;
   clearBtn.classList.add("clearing");
@@ -117,7 +114,7 @@ function clearData() {
   showStatus(
     "🔄 Clearing data...",
     "clearing",
-    `Removing: ${selectedItems.join(", ")}`
+    `Removing: ${selectedLabels.join(", ")}`
   );
 
   const progressInterval = animateProgress();
@@ -149,16 +146,23 @@ function clearData() {
 }
 
 function toggleAllCheckboxes() {
-  const allChecked = Object.values(checkboxes).every((cb) => cb.checked);
-  Object.values(checkboxes).forEach((cb) => {
-    cb.checked = !allChecked;
+  const allSelected = Array.from(dataItems).every(item => item.classList.contains('selected'));
+  
+  dataItems.forEach(item => {
+    if (allSelected) {
+      item.classList.remove('selected');
+    } else {
+      item.classList.add('selected');
+    }
   });
+  
   updateSelectAllButton();
+  saveSelectedOptions();
 }
 
 function updateSelectAllButton() {
-  const allChecked = Object.values(checkboxes).every((cb) => cb.checked);
-  selectAllBtn.textContent = allChecked ? "Deselect All" : "Select All";
+  const allSelected = Array.from(dataItems).every(item => item.classList.contains('selected'));
+  selectAllBtn.textContent = allSelected ? "Deselect All" : "Select All";
 }
 
 function toggleTheme() {
@@ -167,33 +171,42 @@ function toggleTheme() {
   chrome.storage.sync.set({ theme: isDark ? "dark" : "light" });
 }
 
-function toggleView() {
-  const isCompact = optionsContainer.classList.toggle("compact");
-  buttonsContainer.classList.toggle("compact");
-  viewToggle.textContent = isCompact ? "📋" : "📊";
-  chrome.storage.sync.set({ view: isCompact ? "compact" : "normal" });
+function saveSelectedOptions() {
+  const selectedOptions = {};
+  dataItems.forEach(item => {
+    selectedOptions[item.dataset.type] = item.classList.contains('selected');
+  });
+  chrome.storage.sync.set({ selectedOptions });
 }
+
+dataItems.forEach(item => {
+  item.addEventListener('click', () => {
+    item.classList.toggle('selected');
+    updateSelectAllButton();
+    saveSelectedOptions();
+  });
+});
 
 clearBtn.addEventListener("click", clearData);
 selectAllBtn.addEventListener("click", toggleAllCheckboxes);
 themeToggle.addEventListener("click", toggleTheme);
-viewToggle.addEventListener("click", toggleView);
-
-Object.values(checkboxes).forEach((cb) => {
-  cb.addEventListener("change", updateSelectAllButton);
-});
 
 chrome.storage.sync.get(
-  ["timeRange", "selectedOptions", "theme", "view"],
+  ["timeRange", "selectedOptions", "theme"],
   function (result) {
     if (result.timeRange) {
       timeRangeSelect.value = result.timeRange;
     }
 
     if (result.selectedOptions) {
-      Object.keys(result.selectedOptions).forEach((key) => {
-        if (checkboxes[key]) {
-          checkboxes[key].checked = result.selectedOptions[key];
+      dataItems.forEach(item => {
+        const type = item.dataset.type;
+        if (result.selectedOptions[type] !== undefined) {
+          if (result.selectedOptions[type]) {
+            item.classList.add('selected');
+          } else {
+            item.classList.remove('selected');
+          }
         }
       });
     }
@@ -201,12 +214,6 @@ chrome.storage.sync.get(
     if (result.theme === "dark") {
       document.body.classList.add("dark");
       themeToggle.textContent = "☀️";
-    }
-
-    if (result.view === "compact") {
-      optionsContainer.classList.add("compact");
-      buttonsContainer.classList.add("compact");
-      viewToggle.textContent = "📋";
     }
 
     updateSelectAllButton();
@@ -217,12 +224,4 @@ timeRangeSelect.addEventListener("change", function () {
   chrome.storage.sync.set({ timeRange: timeRangeSelect.value });
 });
 
-Object.keys(checkboxes).forEach((key) => {
-  checkboxes[key].addEventListener("change", function () {
-    const selectedOptions = {};
-    Object.keys(checkboxes).forEach((k) => {
-      selectedOptions[k] = checkboxes[k].checked;
-    });
-    chrome.storage.sync.set({ selectedOptions });
-  });
-});
+updateSelectAllButton();

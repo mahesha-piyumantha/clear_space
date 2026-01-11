@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
         * {
             box-sizing: border-box;
@@ -16,477 +16,358 @@
             width: 380px;
             min-height: 500px;
             max-height: 600px;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: #1a1a2e;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0a0a0f;
+            color: #e5e7eb;
             overflow-y: auto;
         }
 
         body.dark {
-            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
-            color: #e8eaf6;
+            background: #fafafa;
+            color: #1f2937;
         }
 
         .container {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(20px);
-            border-radius: 0;
-            padding: 24px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: #111118;
+            padding: 28px 24px;
+            min-height: 500px;
         }
 
         body.dark .container {
-            background: rgba(26, 26, 46, 0.95);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            background: #ffffff;
         }
 
         .header {
+            margin-bottom: 32px;
+        }
+
+        .title-row {
             display: flex;
+            align-items: center;
             justify-content: space-between;
-            align-items: center;
-            margin-bottom: 24px;
-            padding-bottom: 16px;
-            border-bottom: 2px solid rgba(102, 126, 234, 0.2);
-        }
-
-        body.dark .header {
-            border-bottom-color: rgba(102, 126, 234, 0.4);
-        }
-
-        .logo-section {
-            display: flex;
-            align-items: center;
-            gap: 12px;
+            margin-bottom: 8px;
         }
 
         .logo {
+            font-size: 32px;
+            filter: grayscale(0.3);
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #f9fafb;
+            letter-spacing: -0.5px;
+        }
+
+        body.dark h1 {
+            color: #111827;
+        }
+
+        .theme-toggle {
             width: 40px;
             height: 40px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
-        }
-
-        h2 {
-            font-size: 20px;
-            font-weight: 700;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        body.dark h2 {
-            background: linear-gradient(135deg, #a5b4fc 0%, #c4b5fd 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .controls {
-            display: flex;
-            gap: 6px;
-        }
-
-        .icon-btn {
-            width: 36px;
-            height: 36px;
-            background: rgba(102, 126, 234, 0.1);
-            border: 1px solid rgba(102, 126, 234, 0.2);
-            cursor: pointer;
-            font-size: 16px;
+            background: #1f1f28;
+            border: 1px solid #2a2a35;
             border-radius: 10px;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            font-size: 18px;
             display: flex;
             align-items: center;
             justify-content: center;
+            transition: all 0.2s;
         }
 
-        .icon-btn:hover {
-            background: rgba(102, 126, 234, 0.2);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        .theme-toggle:hover {
+            background: #2a2a35;
+            border-color: #3a3a45;
         }
 
-        body.dark .icon-btn {
-            background: rgba(165, 180, 252, 0.1);
-            border-color: rgba(165, 180, 252, 0.2);
+        body.dark .theme-toggle {
+            background: #f3f4f6;
+            border-color: #e5e7eb;
         }
 
-        body.dark .icon-btn:hover {
-            background: rgba(165, 180, 252, 0.2);
-            box-shadow: 0 4px 12px rgba(165, 180, 252, 0.3);
+        body.dark .theme-toggle:hover {
+            background: #e5e7eb;
+            border-color: #d1d5db;
         }
 
-        .time-range {
-            margin-bottom: 20px;
-        }
-
-        .time-range label {
-            display: block;
-            margin-bottom: 10px;
-            font-weight: 600;
+        .subtitle {
             font-size: 13px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: #667eea;
+            color: #6b7280;
+            font-weight: 400;
         }
 
-        body.dark .time-range label {
-            color: #a5b4fc;
+        body.dark .subtitle {
+            color: #6b7280;
+        }
+
+        .section {
+            margin-bottom: 28px;
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
         }
 
         select {
             width: 100%;
-            padding: 12px 16px;
-            border: 2px solid rgba(102, 126, 234, 0.2);
-            border-radius: 12px;
+            padding: 14px 16px;
+            background: #1f1f28;
+            border: 1px solid #2a2a35;
+            border-radius: 10px;
+            color: #e5e7eb;
             font-size: 14px;
             font-weight: 500;
-            background: white;
-            color: #1a1a2e;
             cursor: pointer;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-            font-family: 'Inter', sans-serif;
-        }
-
-        body.dark select {
-            background: rgba(165, 180, 252, 0.05);
-            color: #e8eaf6;
-            border-color: rgba(165, 180, 252, 0.2);
+            font-family: 'Space Grotesk', sans-serif;
+            transition: all 0.2s;
         }
 
         select:hover {
-            border-color: #667eea;
+            border-color: #3a3a45;
         }
 
         select:focus {
             outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            border-color: #4f46e5;
+            background: #25252f;
+        }
+
+        body.dark select {
+            background: #f9fafb;
+            border-color: #e5e7eb;
+            color: #111827;
+        }
+
+        body.dark select:hover {
+            border-color: #d1d5db;
+        }
+
+        body.dark select:focus {
+            border-color: #4f46e5;
+            background: #ffffff;
         }
 
         body.dark select option {
-            background: #1a1a2e;
-            color: #e8eaf6;
+            background: #ffffff;
+            color: #111827;
         }
 
-        .options {
-            background: rgba(102, 126, 234, 0.05);
-            padding: 16px;
-            border-radius: 16px;
-            margin-bottom: 20px;
-            border: 1px solid rgba(102, 126, 234, 0.1);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        body.dark .options {
-            background: rgba(165, 180, 252, 0.05);
-            border-color: rgba(165, 180, 252, 0.1);
-        }
-
-        .options.compact {
-            padding: 12px;
-        }
-
-        .option {
-            display: flex;
-            align-items: center;
-            padding: 10px;
-            margin-bottom: 8px;
-            position: relative;
-            border-radius: 10px;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .option:hover {
-            background: rgba(102, 126, 234, 0.08);
-        }
-
-        body.dark .option:hover {
-            background: rgba(165, 180, 252, 0.08);
-        }
-
-        .options.compact .option {
-            padding: 8px;
-            margin-bottom: 6px;
-        }
-
-        .option:last-child {
-            margin-bottom: 0;
-        }
-
-        .option input[type="checkbox"] {
-            width: 20px;
-            height: 20px;
-            margin-right: 12px;
-            cursor: pointer;
-            accent-color: #667eea;
-            border-radius: 6px;
-        }
-
-        .option label {
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: 500;
-            color: #1a1a2e;
-            flex: 1;
-            user-select: none;
-        }
-
-        body.dark .option label {
-            color: #e8eaf6;
-        }
-
-        .options.compact .option label {
-            font-size: 13px;
-        }
-
-        .tooltip-icon {
-            margin-left: 8px;
-            cursor: help;
-            color: #667eea;
-            font-size: 14px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: rgba(102, 126, 234, 0.1);
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .tooltip-icon:hover {
-            background: rgba(102, 126, 234, 0.2);
-            transform: scale(1.1);
-        }
-
-        body.dark .tooltip-icon {
-            color: #a5b4fc;
-            background: rgba(165, 180, 252, 0.1);
-        }
-
-        body.dark .tooltip-icon:hover {
-            background: rgba(165, 180, 252, 0.2);
-        }
-
-        .tooltip {
-            position: absolute;
-            bottom: 100%;
-            left: 50%;
-            transform: translateX(-50%);
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 8px 12px;
-            border-radius: 8px;
-            font-size: 12px;
-            font-weight: 500;
-            white-space: nowrap;
-            opacity: 0;
-            pointer-events: none;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-            margin-bottom: 8px;
-            z-index: 1000;
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-        }
-
-        .tooltip::after {
-            content: '';
-            position: absolute;
-            top: 100%;
-            left: 50%;
-            transform: translateX(-50%);
-            border: 6px solid transparent;
-            border-top-color: #764ba2;
-        }
-
-        .tooltip-icon:hover+.tooltip {
-            opacity: 1;
-            transform: translateX(-50%) translateY(-4px);
-        }
-
-        .buttons {
+        .data-types {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 16px;
-        }
-
-        .buttons.compact {
             gap: 8px;
         }
 
-        button {
-            padding: 14px 20px;
+        .data-item {
+            background: #1f1f28;
+            border: 1px solid #2a2a35;
+            border-radius: 10px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .data-item:hover {
+            background: #25252f;
+            border-color: #3a3a45;
+        }
+
+        .data-item.selected {
+            background: #1e1b4b;
+            border-color: #4f46e5;
+        }
+
+        body.dark .data-item {
+            background: #f9fafb;
+            border-color: #e5e7eb;
+        }
+
+        body.dark .data-item:hover {
+            background: #f3f4f6;
+            border-color: #d1d5db;
+        }
+
+        body.dark .data-item.selected {
+            background: #eef2ff;
+            border-color: #4f46e5;
+        }
+
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #3a3a45;
+            border-radius: 6px;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        .data-item.selected .checkbox {
+            background: #4f46e5;
+            border-color: #4f46e5;
+        }
+
+        .checkbox::after {
+            content: '✓';
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.2s;
+        }
+
+        .data-item.selected .checkbox::after {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        body.dark .checkbox {
+            border-color: #d1d5db;
+        }
+
+        .data-label {
+            flex: 1;
+            font-size: 14px;
+            font-weight: 500;
+            color: #e5e7eb;
+        }
+
+        body.dark .data-label {
+            color: #111827;
+        }
+
+        .data-icon {
+            font-size: 16px;
+            opacity: 0.7;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 32px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 16px;
             border: none;
-            border-radius: 12px;
+            border-radius: 10px;
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            font-family: 'Inter', sans-serif;
+            font-family: 'Space Grotesk', sans-serif;
+            transition: all 0.2s;
             position: relative;
             overflow: hidden;
         }
 
-        .buttons.compact button {
-            padding: 12px 16px;
-            font-size: 13px;
+        .btn-secondary {
+            background: #1f1f28;
+            color: #e5e7eb;
+            border: 1px solid #2a2a35;
         }
 
-        button::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.3);
-            transform: translate(-50%, -50%);
-            transition: width 0.6s, height 0.6s;
+        .btn-secondary:hover {
+            background: #25252f;
+            border-color: #3a3a45;
         }
 
-        button:active::before {
-            width: 300px;
-            height: 300px;
+        body.dark .btn-secondary {
+            background: #f9fafb;
+            color: #111827;
+            border-color: #e5e7eb;
         }
 
-        #clearBtn {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        body.dark .btn-secondary:hover {
+            background: #f3f4f6;
+            border-color: #d1d5db;
+        }
+
+        .btn-primary {
+            background: #4f46e5;
             color: white;
-            box-shadow: 0 4px 12px rgba(245, 87, 108, 0.3);
+            border: 1px solid #4f46e5;
         }
 
-        #clearBtn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(245, 87, 108, 0.4);
+        .btn-primary:hover {
+            background: #4338ca;
+            border-color: #4338ca;
         }
 
-        #clearBtn:disabled {
-            background: linear-gradient(135deg, #cbd5e1 0%, #94a3b8 100%);
+        .btn-primary:disabled {
+            background: #374151;
+            border-color: #374151;
             cursor: not-allowed;
-            transform: none;
-            box-shadow: none;
+            opacity: 0.5;
         }
 
-        #clearBtn.clearing {
-            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-
-            0%,
-            100% {
-                box-shadow: 0 4px 12px rgba(251, 191, 36, 0.4);
-            }
-
-            50% {
-                box-shadow: 0 8px 24px rgba(251, 191, 36, 0.6);
-            }
-        }
-
-        .progress-bar {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            height: 4px;
-            background: rgba(255, 255, 255, 0.6);
-            width: 0%;
-            transition: width 0.3s ease;
-            border-radius: 0 0 12px 12px;
-        }
-
-        #selectAllBtn {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
-        }
-
-        #selectAllBtn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        .btn-primary.clearing {
+            background: #ea580c;
+            border-color: #ea580c;
         }
 
         .status {
+            margin-top: 20px;
             padding: 14px 16px;
-            border-radius: 12px;
-            text-align: center;
+            border-radius: 10px;
             font-size: 13px;
             font-weight: 500;
+            text-align: center;
             display: none;
-            animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            border: 2px solid;
-        }
-
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            border: 1px solid;
         }
 
         .status.clearing {
-            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-            color: #92400e;
-            border-color: #fbbf24;
+            background: #451a03;
+            color: #fed7aa;
+            border-color: #ea580c;
             display: block;
-            animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1), statusPulse 2s infinite;
-        }
-
-        @keyframes statusPulse {
-
-            0%,
-            100% {
-                transform: scale(1);
-            }
-
-            50% {
-                transform: scale(1.02);
-            }
         }
 
         body.dark .status.clearing {
-            background: linear-gradient(135deg, #451a03 0%, #78350f 100%);
-            color: #fde68a;
+            background: #ffedd5;
+            color: #9a3412;
+            border-color: #ea580c;
         }
 
         .status.success {
-            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
-            color: #065f46;
+            background: #064e3b;
+            color: #a7f3d0;
             border-color: #10b981;
             display: block;
         }
 
         body.dark .status.success {
-            background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
-            color: #a7f3d0;
+            background: #d1fae5;
+            color: #065f46;
+            border-color: #10b981;
         }
 
         .status.error {
-            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
-            color: #991b1b;
+            background: #7f1d1d;
+            color: #fecaca;
             border-color: #ef4444;
             display: block;
         }
 
         body.dark .status.error {
-            background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%);
-            color: #fecaca;
+            background: #fee2e2;
+            color: #991b1b;
+            border-color: #ef4444;
         }
 
         .status-details {
@@ -495,24 +376,35 @@
             opacity: 0.85;
             font-weight: 400;
         }
+
+        .progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.5);
+            width: 0%;
+            transition: width 0.3s;
+            border-radius: 0 0 10px 10px;
+        }
     </style>
 </head>
 
 <body>
     <div class="container">
         <div class="header">
-            <div class="logo-section">
-                <div class="logo">🧹</div>
-                <h2>ClearSpace</h2>
+            <div class="title-row">
+                <div>
+                    <span class="logo">🧹</span>
+                </div>
+                <button class="theme-toggle" id="themeToggle">🌙</button>
             </div>
-            <div class="controls">
-                <button class="icon-btn" id="viewToggle" title="Toggle view">📊</button>
-                <button class="icon-btn" id="themeToggle" title="Toggle theme">🌙</button>
-            </div>
+            <h1>ClearSpace</h1>
+            <p class="subtitle">Clean your browser data</p>
         </div>
 
-        <div class="time-range">
-            <label for="timeRange">Time Range</label>
+        <div class="section">
+            <div class="section-label">Time Range</div>
             <select id="timeRange">
                 <option value="hour">Last Hour</option>
                 <option value="day">Last 24 Hours</option>
@@ -522,54 +414,50 @@
             </select>
         </div>
 
-        <div class="options" id="optionsContainer">
-            <div class="option">
-                <input type="checkbox" id="history" checked>
-                <label for="history">Browsing History</label>
-                <span class="tooltip-icon">?</span>
-                <div class="tooltip">Clears your browsing history</div>
-            </div>
-            <div class="option">
-                <input type="checkbox" id="cookies" checked>
-                <label for="cookies">Cookies</label>
-                <span class="tooltip-icon">?</span>
-                <div class="tooltip">Removes site cookies and data</div>
-            </div>
-            <div class="option">
-                <input type="checkbox" id="cache" checked>
-                <label for="cache">Cache</label>
-                <span class="tooltip-icon">?</span>
-                <div class="tooltip">Clears cached images and files</div>
-            </div>
-            <div class="option">
-                <input type="checkbox" id="downloads">
-                <label for="downloads">Download History</label>
-                <span class="tooltip-icon">?</span>
-                <div class="tooltip">Clears download list (not files)</div>
-            </div>
-            <div class="option">
-                <input type="checkbox" id="formData">
-                <label for="formData">Form Data</label>
-                <span class="tooltip-icon">?</span>
-                <div class="tooltip">Removes autofill form data</div>
-            </div>
-            <div class="option">
-                <input type="checkbox" id="passwords">
-                <label for="passwords">Passwords</label>
-                <span class="tooltip-icon">?</span>
-                <div class="tooltip">Removes saved passwords</div>
-            </div>
-            <div class="option">
-                <input type="checkbox" id="localStorage">
-                <label for="localStorage">Local Storage</label>
-                <span class="tooltip-icon">?</span>
-                <div class="tooltip">Clears website local storage</div>
+        <div class="section">
+            <div class="section-label">Data Types</div>
+            <div class="data-types">
+                <div class="data-item selected" data-type="history">
+                    <div class="checkbox"></div>
+                    <div class="data-label">Browsing History</div>
+                    <div class="data-icon">📜</div>
+                </div>
+                <div class="data-item selected" data-type="cookies">
+                    <div class="checkbox"></div>
+                    <div class="data-label">Cookies</div>
+                    <div class="data-icon">🍪</div>
+                </div>
+                <div class="data-item selected" data-type="cache">
+                    <div class="checkbox"></div>
+                    <div class="data-label">Cache</div>
+                    <div class="data-icon">💾</div>
+                </div>
+                <div class="data-item" data-type="downloads">
+                    <div class="checkbox"></div>
+                    <div class="data-label">Download History</div>
+                    <div class="data-icon">⬇️</div>
+                </div>
+                <div class="data-item" data-type="formData">
+                    <div class="checkbox"></div>
+                    <div class="data-label">Form Data</div>
+                    <div class="data-icon">📝</div>
+                </div>
+                <div class="data-item" data-type="passwords">
+                    <div class="checkbox"></div>
+                    <div class="data-label">Passwords</div>
+                    <div class="data-icon">🔑</div>
+                </div>
+                <div class="data-item" data-type="localStorage">
+                    <div class="checkbox"></div>
+                    <div class="data-label">Local Storage</div>
+                    <div class="data-icon">🗄️</div>
+                </div>
             </div>
         </div>
 
-        <div class="buttons" id="buttonsContainer">
-            <button id="selectAllBtn">Select All</button>
-            <button id="clearBtn">
+        <div class="actions">
+            <button class="btn btn-secondary" id="selectAllBtn">Select All</button>
+            <button class="btn btn-primary" id="clearBtn">
                 Clear Data
                 <div class="progress-bar" id="progressBar"></div>
             </button>
